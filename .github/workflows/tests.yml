@@ -32,17 +32,17 @@ jobs:
           --health-retries=10
     steps:
       - name: Checkout the source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout the reldens migrations used by the storage tests
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: damian-pastorini/reldens
           ref: master
           path: reldens-main
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
