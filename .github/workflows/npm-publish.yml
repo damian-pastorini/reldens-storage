@@ -139,6 +139,9 @@ jobs:
           RELDENS_DB_URL: mysql://root:test_root_password@127.0.0.1:3306/reldens_storage_test
         run: npm test --if-present
 
+      - name: Remove the reldens copy used by the tests
+        run: rm -rf reldens-main
+
       - name: Pack only (dry run)
         if: github.event.inputs.dry_run == 'true'
         run: |
